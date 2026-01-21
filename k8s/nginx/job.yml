@@ -1,0 +1,19 @@
+kind: Job
+apiVersion: batch/v1
+metadata:
+  name: demo-job
+  namespace: nginx
+spec:
+  completions: 5
+  parallelism: 2
+  template:
+    metadata:
+      name: demo-job-pod
+      labels:
+        app: batch-task
+    spec:
+      containers:
+        - name: batch-containers
+          image: busybox:latest
+          command: ["sh", "-c", "echo DOOM && sleep 10"]
+      restartPolicy: Never
