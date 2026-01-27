@@ -1,0 +1,33 @@
+kind: CronJob
+apiVersion: batch/v1
+metadata:
+  name: logger
+  namespace: nginx
+spec:
+  schedule: "* * * * *"
+  jobTemplate:
+    metadata:
+      name: log-pod
+    spec:
+      template:
+        spec:
+          containers:
+            - name: writer-cont
+              image: busybox
+              command:
+                - sh
+                - -c
+                - >
+                  echo "started date record" &&
+                  mkdir -p date-log &&
+                  date >> date-log/record.txt &&
+                  echo "Written to host!";
+              volumeMounts:
+                - name: log-store
+                  mountPath: /date-log
+          restartPolicy: OnFailure
+          volumes:
+            - name: log-store
+              hostPath:
+                path: /date-log
+                type: DirectoryOrCreate

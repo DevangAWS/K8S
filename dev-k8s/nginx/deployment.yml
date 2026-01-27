@@ -8,13 +8,11 @@ spec:
   selector:
     matchLabels:
       app: nginx
-
   template:
     metadata:
       name: nginx-dep-pod
       labels:
         app: nginx
-
     spec:
       containers:
         - name: nginx
@@ -22,9 +20,9 @@ spec:
           ports:
             - containerPort: 80
           volumeMounts:
-            - mountPath: /var/www/html
-              name: local-pvc
+            - mountpath: /var/www/html
+              name: my-vol
       volumes:
-        - name: local-pvc
+        - name: my-vol
           persistentVolumeClaim:
             claimName: local-pvc
